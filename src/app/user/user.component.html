@@ -1,9 +1,16 @@
 <div>
+<!--  <button (click)="onSelectUser()">-->
+<!--   &lt;!&ndash;    PROPERTY BINDING [src]&ndash;&gt;-->
+<!--    <img [src]="imagePath" [alt]="selectedUser?.name"/>-->
+<!--    &lt;!&ndash;    STRING INTERPOLATION&ndash;&gt;-->
+<!--    <span>{{ selectedUser?.name }}</span>-->
+<!--  </button>-->
+
   <button (click)="onSelectUser()">
    <!--    PROPERTY BINDING [src]-->
-    <img [src]="imagePath" [alt]="selectedUser?.name"/>
+    <img [src]="imagePath()" [alt]="selectedUser()?.name"/>
     <!--    STRING INTERPOLATION-->
-    <span>{{ selectedUser?.name }}</span>
+    <span>{{ selectedUser()?.name }}</span>
   </button>
 </div>
 
