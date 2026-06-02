@@ -8,9 +8,9 @@
 
   <button (click)="onSelectUser()">
    <!--    PROPERTY BINDING [src]-->
-    <img [src]="imagePath()" [alt]="selectedUser()?.name"/>
+    <img [src]="imagePath" [alt]="name"/>
     <!--    STRING INTERPOLATION-->
-    <span>{{ selectedUser()?.name }}</span>
+    <span>{{ name }}</span>
   </button>
 </div>
 

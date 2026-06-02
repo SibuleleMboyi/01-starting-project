@@ -1,4 +1,4 @@
-import {Component, computed, signal} from '@angular/core';
+import {Component, computed, Input, input, signal} from '@angular/core';
 import {DUMMY_USERS} from "../dummy-users";
 
 const randomIndex = Math.floor(Math.random() * DUMMY_USERS.length)
@@ -10,13 +10,18 @@ const randomIndex = Math.floor(Math.random() * DUMMY_USERS.length)
   styleUrl: './user.component.css'
 })
 export class UserComponent {
+  @Input()
+  public avatar!: string;
+  @Input()
+  public name!: string;
+
   //public selectedUser: any = DUMMY_USERS[randomIndex];
   public selectedUser: any = signal(DUMMY_USERS[randomIndex]);
-  public imagePath = computed(() => 'assets/users/'+ this.selectedUser()?.avatar)
+  //public imagePath = computed(() => 'assets/users/'+ this.selectedUser()?.avatar)
 
-  // get imagePath() {
-  //    return 'assets/users/'+ this.selectedUser?.avatar
-  // }
+  get imagePath() {
+     return 'assets/users/'+ this.avatar
+  }
 
   onSelectUser() {
     const randomIndex = Math.floor(Math.random() * DUMMY_USERS.length)
