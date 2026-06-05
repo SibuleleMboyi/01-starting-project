@@ -13,7 +13,7 @@ import { TasksComponent } from './tasks/tasks.component';
 })
 export class AppComponent {
   public users = DUMMY_USERS;
-  public selectedUserId: string = 'u1';
+  public selectedUserId?: string;
 
   get selectedUser() {
     return this.users.find((user) => user.id == this.selectedUserId);
