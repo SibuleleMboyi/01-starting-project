@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Task } from './task.model';
 
 @Component({
@@ -10,6 +10,11 @@ import { Task } from './task.model';
 })
 export class TaskComponent implements OnInit {
   @Input({ required: true }) task!: Task;
+  @Output() complete = new EventEmitter<string>();
 
   ngOnInit(): void {}
+
+  public onCompleteTask() {
+    this.complete.emit(this.task.id);
+  }
 }
