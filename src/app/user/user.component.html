@@ -6,7 +6,7 @@
   <!--    <span>{{ selectedUser?.name }}</span>-->
   <!--  </button>-->
 
-  <button (click)="onSelectUser()">
+  <button [class.active]="selected" (click)="onSelectUser()">
     <!--    PROPERTY BINDING [src]-->
     <img [src]="imagePath" [alt]="user.name" />
     <!--    STRING INTERPOLATION-->
