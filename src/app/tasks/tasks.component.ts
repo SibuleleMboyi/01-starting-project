@@ -49,4 +49,8 @@ export class TasksComponent {
   public onStartAddTask() {
     this.isAddingTask = true;
   }
+
+  public onCancelAddTask() {
+    this.isAddingTask = false;
+  }
 }
