@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { TaskComponent } from './task/task.component';
-import { Task } from './task/task.model';
+import { type NewTaskData, Task } from './task/task.model';
 import { NewTaskComponent } from './new-task/new-task.component';
 
 @Component({
@@ -51,6 +51,17 @@ export class TasksComponent {
   }
 
   public onCancelAddTask() {
+    this.isAddingTask = false;
+  }
+
+  public onAddTask(taskData: NewTaskData) {
+    this.tasks.unshift({
+      id: new Date().getTime().toString(),
+      userId: this.userId,
+      title: taskData.title,
+      summary: taskData.summary,
+      dueDate: taskData.date,
+    });
     this.isAddingTask = false;
   }
 }
