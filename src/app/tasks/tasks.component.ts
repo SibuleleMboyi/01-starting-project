@@ -21,8 +21,6 @@ export class TasksComponent {
     return this.tasksService.getUserTasks(this.userId);
   }
 
-  public onCompleteTask(id: string) {}
-
   public onStartAddTask() {
     this.isAddingTask = true;
   }
